@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System — Compressão Segura V1.0 | Etapa 05</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   COMPRESSÃO SEGURA — DESIGN SYSTEM V1.0 — ETAPA 05
+   Base: Documento Mestre V1.0 + Wireframe V1.0 Ajustado
+   + Fluxos de Navegação V1.0 — todos aprovados e congelados
+   ============================================================ */
+
+/* ── TOKENS ─────────────────────────────────────────────── */
+:root {
+  /* Cores primárias */
+  --cs-blue-950:  #0B1F3A;
+  --cs-blue-900:  #12305A;
+  --cs-blue-800:  #1A4278;
+  --cs-blue-700:  #1E5296;
+  --cs-blue-600:  #2563B0;
+  --cs-blue-400:  #5B9BD5;
+  --cs-blue-100:  #DBE9F8;
+  --cs-blue-50:   #EEF5FC;
+
+  /* Teal — cuidado / ação positiva */
+  --cs-teal-800:  #0D5C4A;
+  --cs-teal-700:  #107D64;
+  --cs-teal-600:  #159A7A;
+  --cs-teal-400:  #3EC9A0;
+  --cs-teal-100:  #C8F0E4;
+  --cs-teal-50:   #E5F7F2;
+
+  /* Âmbar — sinal de alerta (RNF semântico) */
+  --cs-amber-900: #4A2800;
+  --cs-amber-800: #6B3A00;
+  --cs-amber-700: #924E00;
+  --cs-amber-600: #B96200;
+  --cs-amber-400: #E8920A;
+  --cs-amber-100: #FDEAC8;
+  --cs-amber-50:  #FEF5E4;
+
+  /* Vermelho — erro / risco crítico */
+  --cs-red-800:   #7A1C1C;
+  --cs-red-600:   #C0392B;
+  --cs-red-100:   #FADADD;
+  --cs-red-50:    #FEF0F0;
+
+  /* Verde — sucesso / confirmação */
+  --cs-green-800: #1A5C2A;
+  --cs-green-600: #27AE60;
+  --cs-green-100: #D4EDDA;
+
+  /* Neutros */
+  --cs-gray-950:  #0D0D0E;
+  --cs-gray-900:  #1A1A1C;
+  --cs-gray-800:  #2C2C30;
+  --cs-gray-700:  #3F3F45;
+  --cs-gray-600:  #56565E;
+  --cs-gray-500:  #6E6E78;
+  --cs-gray-400:  #9494A0;
+  --cs-gray-300:  #B8B8C2;
+  --cs-gray-200:  #D4D4DC;
+  --cs-gray-100:  #EAEAEF;
+  --cs-gray-50:   #F5F5F8;
+  --cs-white:     #FFFFFF;
+
+  /* Semânticas (mapeadas sobre primitivas) */
+  --color-bg:          var(--cs-white);
+  --color-bg-subtle:   var(--cs-gray-50);
+  --color-bg-muted:    var(--cs-gray-100);
+  --color-surface:     var(--cs-white);
+  --color-border:      var(--cs-gray-200);
+  --color-border-strong: var(--cs-gray-300);
+  --color-text-primary:   var(--cs-gray-950);
+  --color-text-secondary: var(--cs-gray-600);
+  --color-text-tertiary:  var(--cs-gray-400);
+  --color-text-on-dark:   var(--cs-white);
+  --color-text-link:      var(--cs-blue-700);
+
+  /* Interação */
+  --color-brand:        var(--cs-blue-800);
+  --color-brand-hover:  var(--cs-blue-900);
+  --color-accent:       var(--cs-teal-600);
+  --color-accent-hover: var(--cs-teal-700);
+
+  /* Tipografia */
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+
+  /* Escala tipográfica */
+  --text-xs:   11px;
+  --text-sm:   13px;
+  --text-base: 15px;
+  --text-md:   17px;
+  --text-lg:   20px;
+  --text-xl:   24px;
+  --text-2xl:  30px;
+  --text-3xl:  38px;
+  --text-4xl:  48px;
+
+  /* Espaçamento */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Raios */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  12px;
+  --radius-xl:  16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-sm:  0 1px 3px rgba(11,31,58,.06), 0 1px 2px rgba(11,31,58,.04);
+  --shadow-md:  0 4px 12px rgba(11,31,58,.08), 0 2px 4px rgba(11,31,58,.04);
+  --shadow-lg:  0 8px 24px rgba(11,31,58,.10), 0 4px 8px rgba(11,31,58,.05);
+
+  /* Transições */
+  --transition: 150ms ease;
+
+  /* Grid */
+  --grid-cols: 12;
+  --container-max: 1200px;
+  --container-padding: var(--space-6);
+  --gutter: var(--space-6);
+}
+
+/* ── RESET ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background: var(--color-bg-subtle);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--color-text-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; display: block; }
+
+/* ── SHELL DE NAVEGAÇÃO DO DESIGN SYSTEM ────────────────── */
+.ds-shell {
+  display: flex;
+  min-height: 100vh;
+}
+.ds-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--cs-blue-950);
+  padding: var(--space-6) 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.ds-sidebar-logo {
+  padding: 0 var(--space-5) var(--space-6);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  margin-bottom: var(--space-4);
+}
+.ds-sidebar-logo span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--cs-teal-400);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.ds-sidebar-logo strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--cs-white);
+  margin-top: 2px;
+}
+.ds-sidebar-logo em {
+  display: block;
+  font-size: var(--text-xs);
+  font-style: normal;
+  color: rgba(255,255,255,.45);
+  margin-top: 4px;
+}
+.ds-nav-group { margin-bottom: var(--space-2); }
+.ds-nav-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+  padding: var(--space-3) var(--space-5) var(--space-1);
+}
+.ds-nav-link {
+  display: block;
+  padding: 7px var(--space-5);
+  font-size: var(--text-sm);
+  color: rgba(255,255,255,.65);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  border-left: 2px solid transparent;
+}
+.ds-nav-link:hover { color: var(--cs-white); background: rgba(255,255,255,.06); }
+.ds-nav-link.active {
+  color: var(--cs-teal-400);
+  border-left-color: var(--cs-teal-400);
+  background: rgba(62,201,160,.08);
+}
+.ds-main {
+  flex: 1;
+  overflow-x: hidden;
+  padding: var(--space-10) var(--space-10);
+  max-width: 960px;
+}
+
+/* ── SEÇÕES DO DS ────────────────────────────────────────── */
+.ds-section { display: none; }
+.ds-section.active { display: block; }
+
+.ds-page-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--cs-blue-900);
+  margin-bottom: var(--space-2);
+}
+.ds-page-subtitle {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+.ds-section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--cs-blue-900);
+  margin: var(--space-10) 0 var(--space-5);
+}
+.ds-section-title:first-of-type { margin-top: 0; }
+.ds-ref {
+  display: inline-block;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--cs-blue-700);
+  background: var(--cs-blue-50);
+  border: 1px solid var(--cs-blue-100);
+  border-radius: var(--radius-full);
+  padding: 2px 8px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* ── TOKENS — CORES ──────────────────────────────────────── */
+.color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: var(--space-4); }
+.color-swatch {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  background: var(--cs-white);
+}
+.color-swatch-preview { height: 72px; }
+.color-swatch-info { padding: var(--space-3); }
+.color-swatch-name { font-size: var(--text-sm); font-weight: 500; }
+.color-swatch-hex { font-size: var(--text-xs); color: var(--color-text-secondary); font-family: monospace; }
+.color-swatch-token { font-size: 10px; color: var(--color-text-tertiary); font-family: monospace; margin-top: 2px; word-break: break-all; }
+
+.semantic-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.semantic-table th {
+  text-align: left; padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-subtle); font-weight: 500;
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-secondary);
+}
+.semantic-table td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+.semantic-table tr:last-child td { border-bottom: none; }
+.color-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); margin-right: 8px; vertical-align: middle; }
+code { font-family: monospace; font-size: var(--text-xs); background: var(--color-bg-muted); padding: 2px 6px; border-radius: var(--radius-sm); color: var(--cs-blue-800); }
+
+/* ── TOKENS — TIPOGRAFIA ─────────────────────────────────── */
+.type-scale { display: flex; flex-direction: column; gap: var(--space-5); }
+.type-row { display: flex; align-items: baseline; gap: var(--space-6); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
+.type-meta { flex-shrink: 0; width: 180px; }
+.type-meta-name { font-size: var(--text-sm); font-weight: 500; }
+.type-meta-spec { font-size: var(--text-xs); color: var(--color-text-secondary); font-family: monospace; }
+.type-sample { flex: 1; }
+
+/* ── TOKENS — ESPAÇAMENTO ────────────────────────────────── */
+.space-grid { display: flex; flex-direction: column; gap: var(--space-3); }
+.space-row { display: flex; align-items: center; gap: var(--space-4); }
+.space-bar-wrap { flex: 1; }
+.space-bar { height: 20px; background: var(--cs-blue-100); border-radius: var(--radius-sm); }
+.space-label { font-size: var(--text-sm); font-weight: 500; width: 80px; flex-shrink: 0; }
+.space-value { font-size: var(--text-xs); color: var(--color-text-secondary); font-family: monospace; width: 40px; flex-shrink: 0; }
+
+/* ── TOKENS — RAIOS ──────────────────────────────────────── */
+.radius-grid { display: flex; gap: var(--space-6); flex-wrap: wrap; align-items: flex-end; }
+.radius-item { text-align: center; }
+.radius-box { background: var(--cs-blue-100); border: 2px solid var(--cs-blue-400); width: 72px; height: 72px; margin: 0 auto var(--space-2); }
+.radius-name { font-size: var(--text-xs); font-weight: 500; }
+.radius-val  { font-size: 10px; color: var(--color-text-secondary); font-family: monospace; }
+
+/* ── COMPONENTES ─────────────────────────────────────────── */
+.comp-preview {
+  background: var(--cs-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6) var(--space-8);
+  margin-bottom: var(--space-3);
+}
+.comp-preview.dark { background: var(--cs-blue-950); }
+.comp-preview.muted { background: var(--cs-gray-50); }
+.comp-spec {
+  font-size: var(--text-xs);
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--space-8);
+  font-family: monospace;
+  background: var(--color-bg-muted);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+/* ── COMPONENTE: BOTÕES ──────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  font-family: var(--font-body); font-size: var(--text-sm); font-weight: 500;
+  line-height: 1; cursor: pointer; border: none; outline: none;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
+  text-decoration: none;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--cs-blue-800); color: var(--cs-white);
+  padding: 10px var(--space-5); border-radius: var(--radius-md);
+}
+.btn-primary:hover { background: var(--cs-blue-900); box-shadow: var(--shadow-sm); }
+.btn-primary:hover { text-decoration: none; }
+
+.btn-accent {
+  background: var(--cs-teal-600); color: var(--cs-white);
+  padding: 10px var(--space-5); border-radius: var(--radius-md);
+}
+.btn-accent:hover { background: var(--cs-teal-700); }
+
+.btn-outline {
+  background: transparent; color: var(--cs-blue-800);
+  border: 1.5px solid var(--cs-blue-800);
+  padding: 9px var(--space-5); border-radius: var(--radius-md);
+}
+.btn-outline:hover { background: var(--cs-blue-50); }
+
+.btn-ghost {
+  background: transparent; color: var(--color-text-secondary);
+  border: 1.5px solid var(--color-border);
+  padding: 9px var(--space-5); border-radius: var(--radius-md);
+}
+.btn-ghost:hover { background: var(--color-bg-subtle); color: var(--color-text-primary); }
+
+.btn-danger {
+  background: var(--cs-red-600); color: var(--cs-white);
+  padding: 10px var(--space-5); border-radius: var(--radius-md);
+}
+.btn-danger:hover { background: var(--cs-red-800); }
+
+.btn-sm { padding: 7px var(--space-4); font-size: var(--text-xs); }
+.btn-lg { padding: 13px var(--space-6); font-size: var(--text-base); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+/* ── COMPONENTE: BADGES / PILLS ──────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: var(--text-xs); font-weight: 500;
+  padding: 3px 10px; border-radius: var(--radius-full);
+}
+.badge-blue    { background: var(--cs-blue-100);   color: var(--cs-blue-800); }
+.badge-teal    { background: var(--cs-teal-100);   color: var(--cs-teal-800); }
+.badge-amber   { background: var(--cs-amber-100);  color: var(--cs-amber-800); }
+.badge-red     { background: var(--cs-red-100);    color: var(--cs-red-800); }
+.badge-green   { background: var(--cs-green-100);  color: var(--cs-green-800); }
+.badge-gray    { background: var(--cs-gray-100);   color: var(--cs-gray-700); }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+/* Status de conteúdo (RF-038) */
+.status-rascunho   { background: var(--cs-gray-100);   color: var(--cs-gray-700); }
+.status-revisao    { background: var(--cs-amber-100);  color: var(--cs-amber-800); }
+.status-aprovado   { background: var(--cs-teal-100);   color: var(--cs-teal-800); }
+.status-publicado  { background: var(--cs-blue-100);   color: var(--cs-blue-800); }
+.status-arquivado  { background: var(--cs-gray-100);   color: var(--cs-gray-500); }
+
+/* ── COMPONENTE: INPUTS ──────────────────────────────────── */
+.input-wrap { display: flex; flex-direction: column; gap: var(--space-1); }
+.input-label { font-size: var(--text-sm); font-weight: 500; color: var(--color-text-primary); }
+.input-hint  { font-size: var(--text-xs); color: var(--color-text-secondary); }
+.input-error-msg { font-size: var(--text-xs); color: var(--cs-red-600); }
+.input {
+  width: 100%; font-family: var(--font-body); font-size: var(--text-sm);
+  color: var(--color-text-primary); background: var(--cs-white);
+  border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
+  padding: 9px var(--space-4); outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.input::placeholder { color: var(--color-text-tertiary); }
+.input:hover  { border-color: var(--color-border-strong); }
+.input:focus  { border-color: var(--cs-blue-600); box-shadow: 0 0 0 3px rgba(37,99,176,.15); }
+.input.error  { border-color: var(--cs-red-600); }
+.input.error:focus { box-shadow: 0 0 0 3px rgba(192,57,43,.15); }
+.input-search {
+  padding-left: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7' stroke='%239494A0' stroke-width='1.5'/%3E%3Cpath d='M20 20l-3-3' stroke='%239494A0' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 10px center;
+}
+.select {
+  width: 100%; font-family: var(--font-body); font-size: var(--text-sm);
+  color: var(--color-text-primary); background: var(--cs-white);
+  border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
+  padding: 9px var(--space-4); outline: none; cursor: pointer;
+  transition: border-color var(--transition);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%239494A0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+.select:hover { border-color: var(--color-border-strong); }
+.select:focus { border-color: var(--cs-blue-600); box-shadow: 0 0 0 3px rgba(37,99,176,.15); }
+.textarea {
+  width: 100%; font-family: var(--font-body); font-size: var(--text-sm);
+  color: var(--color-text-primary); background: var(--cs-white);
+  border: 1.5px solid var(--color-border); border-radius: var(--radius-md);
+  padding: 10px var(--space-4); outline: none; resize: vertical; min-height: 100px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.textarea:focus { border-color: var(--cs-blue-600); box-shadow: 0 0 0 3px rgba(37,99,176,.15); }
+.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+
+/* ── COMPONENTE: BUSCA PRINCIPAL ─────────────────────────── */
+.search-hero {
+  display: flex; gap: 0;
+  background: var(--cs-white);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.search-hero:focus-within {
+  border-color: var(--cs-blue-600);
+  box-shadow: 0 0 0 3px rgba(37,99,176,.12), var(--shadow-md);
+}
+.search-hero input {
+  flex: 1; border: none; outline: none; padding: 14px var(--space-5);
+  font-family: var(--font-body); font-size: var(--text-base);
+  color: var(--color-text-primary); background: transparent;
+}
+.search-hero input::placeholder { color: var(--color-text-tertiary); }
+.search-hero .btn-primary { border-radius: 0 calc(var(--radius-xl) - 1px) calc(var(--radius-xl) - 1px) 0; padding: 14px var(--space-6); }
+
+/* ── COMPONENTE: SINAL DE ALERTA (RN-006, RA-009, RA-010) ── */
+/* Elemento de assinatura do DS — inconfundível, semântico */
+.alert-sinal {
+  display: flex; gap: var(--space-4);
+  background: var(--cs-amber-50);
+  border: 1.5px solid var(--cs-amber-400);
+  border-left: 5px solid var(--cs-amber-600);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-5);
+}
+.alert-sinal-icon {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  background: var(--cs-amber-400);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: var(--cs-amber-900);
+  line-height: 1;
+}
+.alert-sinal-body {}
+.alert-sinal-title {
+  font-family: var(--font-display);
+  font-size: var(--text-base); font-weight: 700;
+  color: var(--cs-amber-900);
+  text-transform: uppercase; letter-spacing: .04em;
+  margin-bottom: var(--space-1);
+}
+.alert-sinal-text { font-size: var(--text-sm); color: var(--cs-amber-900); line-height: 1.55; }
+.alert-sinal-action { margin-top: var(--space-3); }
+.btn-alert {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  background: var(--cs-amber-600); color: var(--cs-white);
+  font-size: var(--text-sm); font-weight: 500;
+  padding: 8px var(--space-4); border-radius: var(--radius-md);
+  border: none; cursor: pointer;
+  transition: background var(--transition);
+}
+.btn-alert:hover { background: var(--cs-amber-700); }
+
+/* Variante: aviso institucional */
+.alert-institucional {
+  background: var(--cs-blue-50);
+  border: 1px solid var(--cs-blue-100);
+  border-left: 4px solid var(--cs-blue-400);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-sm); color: var(--cs-blue-900);
+}
+
+/* Variante: limite de uso da IA (RIA-005 a RIA-007) */
+.alert-ia {
+  background: var(--cs-gray-50);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--cs-gray-400);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  font-size: var(--text-sm); color: var(--color-text-secondary);
+}
+.alert-ia strong { color: var(--color-text-primary); }
+
+/* ── COMPONENTE: CARD DE TRILHA ──────────────────────────── */
+.trilha-card {
+  background: var(--cs-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  display: flex; gap: var(--space-5);
+  align-items: flex-start;
+  transition: box-shadow var(--transition), border-color var(--transition), transform var(--transition);
+  cursor: pointer;
+}
+.trilha-card:hover { border-color: var(--cs-blue-400); box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.trilha-icon {
+  flex-shrink: 0;
+  width: 44px; height: 44px;
+  background: var(--cs-blue-50);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--cs-blue-100);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.trilha-body { flex: 1; }
+.trilha-theme { font-size: var(--text-xs); font-weight: 500; color: var(--cs-teal-700); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.trilha-title { font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; color: var(--cs-blue-900); margin-bottom: var(--space-2); }
+.trilha-desc { font-size: var(--text-sm); color: var(--color-text-secondary); line-height: 1.55; margin-bottom: var(--space-3); }
+.trilha-meta { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-xs); color: var(--color-text-tertiary); }
+.trilha-arrow { flex-shrink: 0; font-size: 18px; color: var(--cs-blue-400); margin-top: 2px; transition: transform var(--transition); }
+.trilha-card:hover .trilha-arrow { transform: translateX(3px); }
+.trilha-grid { display: flex; flex-direction: column; gap: var(--space-3); }
+
+/* ── COMPONENTE: CARD DE CONTEÚDO / RESULTADO ───────────── */
+.content-card {
+  background: var(--cs-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-6);
+  transition: box-shadow var(--transition), border-color var(--transition);
+}
+.content-card:hover { border-color: var(--cs-blue-200); box-shadow: var(--shadow-sm); }
+.content-card-eyebrow { font-size: var(--text-xs); color: var(--cs-teal-700); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.content-card-title { font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; color: var(--cs-blue-900); margin-bottom: var(--space-2); line-height: 1.3; }
+.content-card-summary { font-size: var(--text-sm); color: var(--color-text-secondary); line-height: 1.55; margin-bottom: var(--space-3); }
+.content-card-meta { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+
+/* ── COMPONENTE: CONSULTA RÁPIDA — ITEM ──────────────────── */
+.qr-item {
+  background: var(--cs-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.qr-item-header {
+  padding: var(--space-4) var(--space-5);
+  display: flex; justify-content: space-between; align-items: flex-start;
+  cursor: pointer;
+  gap: var(--space-3);
+}
+.qr-item-q { font-size: var(--text-base); font-weight: 500; color: var(--cs-blue-900); }
+.qr-item-chevron { font-size: 18px; color: var(--color-text-tertiary); flex-shrink: 0; transition: transform .2s; }
+.qr-item.open .qr-item-chevron { transform: rotate(180deg); }
+.qr-item-body {
+  padding: 0 var(--space-5) var(--space-5);
+  font-size: var(--text-sm); color: var(--color-text-secondary); line-height: 1.65;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+}
+.qr-link { font-size: var(--text-sm); color: var(--cs-blue-700); font-weight: 500; display: inline-flex; align-items: center; gap: 4px; margin-top: var(--space-3); }
+
+/* ── COMPONENTE: IA ASSISTENCIAL ──────────────────────────── */
+.ia-container {
+  background: var(--cs-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+.ia-response {
+  padding: var(--space-6);
+  background: var(--cs-gray-50);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--text-sm); line-height: 1.7;
+  color: var(--color-text-primary);
+}
+.ia-response-label { font-size: var(--text-xs); font-weight: 600; color: var(--cs-blue-700); text-transform: uppercase; letter-spacing: .08em; margin-bottom: var(--space-3); }
+.ia-sources { padding: var(--space-5) var(--space-6); }
+.ia-sources-label { font-size: var(--text-xs); font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .08em; margin-bottom: var(--space-3); }
+.ia-source-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); font-size: var(--text-sm); }
+.ia-source-item:last-child { border-bottom: none; }
+.ia-source-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cs-teal-600); flex-shrink: 0; }
+.ia-input-row { padding: var(--space-4) var(--space-5); display: flex; gap: var(--space-3); background: var(--cs-white); border-top: 1px solid var(--color-border); }
+.ia-input-row .input { border-radius: var(--radius-full); padding: 9px var(--space-5); }
+
+/* ── COMPONENTE: CABEÇALHO GLOBAL ────────────────────────── */
+.header-cs {
+  background: var(--cs-blue-950);
+  padding: 0 var(--space-8);
+  display: flex; align-items: center; gap: var(--space-6);
+  height: 60px;
+  border-radius: var(--radius-lg);
+}
+.header-logo { font-family: var(--font-display); font-size: var(--text-md); font-weight: 700; color: var(--cs-white); letter-spacing: -.01em; flex-shrink: 0; }
+.header-logo span { color: var(--cs-teal-400); }
+.header-nav { display: flex; gap: 2px; flex: 1; }
+.header-nav-link {
+  font-size: var(--text-sm); color: rgba(255,255,255,.65);
+  padding: 6px var(--space-3); border-radius: var(--radius-md);
+  transition: color var(--transition), background var(--transition);
+  cursor: pointer; white-space: nowrap;
+}
+.header-nav-link:hover { color: var(--cs-white); background: rgba(255,255,255,.08); }
+.header-nav-link.active { color: var(--cs-teal-400); }
+.header-search { margin-left: auto; display: flex; align-items: center; gap: var(--space-3); }
+.header-search-input {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--radius-full); padding: 7px var(--space-4) 7px 34px;
+  font-size: var(--text-sm); color: var(--cs-white); outline: none; width: 200px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7' stroke='rgba(255,255,255,0.5)' stroke-width='1.5'/%3E%3Cpath d='M20 20l-3-3' stroke='rgba(255,255,255,0.5)' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: 10px center;
+  transition: background var(--transition), border-color var(--transition), width var(--transition);
+}
+.header-search-input::placeholder { color: rgba(255,255,255,.4); }
+.header-search-input:focus { background-color: rgba(255,255,255,.15); border-color: var(--cs-teal-400); width: 260px; }
+
+/* ── COMPONENTE: SEGMENTAÇÃO DE PERFIL ───────────────────── */
+.perfil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.perfil-card {
+  background: var(--cs-white); border: 2px solid var(--color-border);
+  border-radius: var(--radius-xl); padding: var(--space-6);
+  cursor: pointer; text-align: center;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+.perfil-card:hover { border-color: var(--cs-blue-600); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.perfil-card.selected { border-color: var(--cs-blue-700); background: var(--cs-blue-50); }
+.perfil-emoji { font-size: 32px; margin-bottom: var(--space-3); }
+.perfil-title { font-family: var(--font-display); font-size: var(--text-base); font-weight: 600; color: var(--cs-blue-900); margin-bottom: var(--space-1); }
+.perfil-desc { font-size: var(--text-sm); color: var(--color-text-secondary); }
+
+/* ── COMPONENTE: METADADOS DE CONTEÚDO ───────────────────── */
+.meta-row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; font-size: var(--text-xs); color: var(--color-text-tertiary); }
+.meta-divider { width: 1px; height: 12px; background: var(--color-border); flex-shrink: 0; }
+.meta-reading-time { display: inline-flex; align-items: center; gap: 4px; }
+
+/* ── COMPONENTE: FILTROS ─────────────────────────────────── */
+.filter-bar { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; padding: var(--space-4) var(--space-5); background: var(--cs-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+.filter-label { font-size: var(--text-xs); font-weight: 500; color: var(--color-text-secondary); flex-shrink: 0; }
+.filter-btn { font-size: var(--text-xs); font-weight: 500; padding: 5px var(--space-3); border-radius: var(--radius-full); border: 1px solid var(--color-border); background: transparent; color: var(--color-text-secondary); cursor: pointer; transition: all var(--transition); }
+.filter-btn:hover, .filter-btn.active { border-color: var(--cs-blue-600); background: var(--cs-blue-50); color: var(--cs-blue-800); }
+.filter-clear { margin-left: auto; font-size: var(--text-xs); color: var(--cs-red-600); cursor: pointer; font-weight: 500; }
+
+/* ── COMPONENTE: PAINEL ADMIN ────────────────────────────── */
+.admin-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.admin-table th { text-align: left; padding: var(--space-3) var(--space-4); background: var(--cs-gray-50); font-weight: 500; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border); }
+.admin-table td { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); color: var(--color-text-primary); vertical-align: middle; }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: var(--cs-gray-50); }
+.admin-actions { display: flex; gap: var(--space-2); }
+.admin-action-btn { font-size: var(--text-xs); font-weight: 500; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); background: transparent; color: var(--color-text-secondary); cursor: pointer; transition: all var(--transition); }
+.admin-action-btn:hover { border-color: var(--cs-blue-400); color: var(--cs-blue-700); background: var(--cs-blue-50); }
+
+/* ── COMPONENTE: BREADCRUMB ──────────────────────────────── */
+.breadcrumb { display: flex; align-items: center; gap: 6px; font-size: var(--text-sm); }
+.breadcrumb-item { color: var(--color-text-tertiary); }
+.breadcrumb-item.current { color: var(--color-text-primary); font-weight: 500; }
+.breadcrumb-sep { color: var(--color-text-tertiary); font-size: 12px; }
+
+/* ── COMPONENTE: EMPTY STATE ─────────────────────────────── */
+.empty-state { text-align: center; padding: var(--space-12) var(--space-8); }
+.empty-state-icon { font-size: 40px; margin-bottom: var(--space-4); opacity: .5; }
+.empty-state-title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; color: var(--color-text-primary); margin-bottom: var(--space-2); }
+.empty-state-desc { font-size: var(--text-sm); color: var(--color-text-secondary); max-width: 340px; margin: 0 auto var(--space-5); line-height: 1.6; }
+
+/* ── COMPONENTE: RODAPÉ INSTITUCIONAL (RF-035, RN-006) ───── */
+.footer-institucional {
+  background: var(--cs-blue-950); color: rgba(255,255,255,.65);
+  border-radius: var(--radius-lg); padding: var(--space-5) var(--space-6);
+  font-size: var(--text-sm); line-height: 1.65;
+  border-top: 3px solid var(--cs-teal-600);
+}
+.footer-institucional strong { color: var(--cs-white); }
+
+/* ── SEÇÃO: TELA — PÁGINA INICIAL ────────────────────────── */
+.hero-section {
+  background: linear-gradient(135deg, var(--cs-blue-950) 0%, var(--cs-blue-800) 100%);
+  border-radius: var(--radius-xl); padding: var(--space-12) var(--space-10);
+  text-align: center; color: var(--cs-white);
+}
+.hero-eyebrow { font-size: var(--text-sm); font-weight: 500; color: var(--cs-teal-400); text-transform: uppercase; letter-spacing: .1em; margin-bottom: var(--space-4); }
+.hero-title { font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 700; line-height: 1.15; color: var(--cs-white); margin-bottom: var(--space-4); }
+.hero-title span { color: var(--cs-teal-400); }
+.hero-subtitle { font-size: var(--text-md); color: rgba(255,255,255,.75); max-width: 540px; margin: 0 auto var(--space-8); line-height: 1.6; }
+.acesso-rapido-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-8); }
+.acesso-card {
+  background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+  border-radius: var(--radius-lg); padding: var(--space-5) var(--space-4); text-align: center;
+  cursor: pointer; transition: background var(--transition), border-color var(--transition);
+  color: rgba(255,255,255,.85);
+}
+.acesso-card:hover { background: rgba(255,255,255,.14); border-color: var(--cs-teal-400); color: var(--cs-white); }
+.acesso-card-icon { font-size: 24px; margin-bottom: var(--space-2); }
+.acesso-card-label { font-size: var(--text-sm); font-weight: 500; }
+
+/* ── UTILITÁRIOS ─────────────────────────────────────────── */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.w-full { width: 100%; }
+.text-sm { font-size: var(--text-sm); }
+.text-xs { font-size: var(--text-xs); }
+.text-secondary { color: var(--color-text-secondary); }
+.font-medium { font-weight: 500; }
+.divider { height: 1px; background: var(--color-border); margin: var(--space-6) 0; }
+</style>
+</head>
+<body>
+
+<div class="ds-shell">
+
+  <!-- SIDEBAR -->
+  <nav class="ds-sidebar" aria-label="Navegação do Design System">
+    <div class="ds-sidebar-logo">
+      <span>Design System</span>
+      <strong>Compressão Segura</strong>
+      <em>Etapa 05 — V1.0 — PDP Fase III</em>
+    </div>
+
+    <div class="ds-nav-group">
+      <div class="ds-nav-label">Fundações</div>
+      <a class="ds-nav-link active" onclick="show('tokens-cores')">Cores</a>
+      <a class="ds-nav-link" onclick="show('tokens-tipo')">Tipografia</a>
+      <a class="ds-nav-link" onclick="show('tokens-espaco')">Espaçamento</a>
+      <a class="ds-nav-link" onclick="show('tokens-raios')">Raios e Sombras</a>
+    </div>
+
+    <div class="ds-nav-group">
+      <div class="ds-nav-label">Componentes</div>
+      <a class="ds-nav-link" onclick="show('comp-botoes')">Botões</a>
+      <a class="ds-nav-link" onclick="show('comp-badges')">Badges e Status</a>
+      <a class="ds-nav-link" onclick="show('comp-inputs')">Campos e Filtros</a>
+      <a class="ds-nav-link" onclick="show('comp-alertas')">Alertas</a>
+      <a class="ds-nav-link" onclick="show('comp-header')">Cabeçalho</a>
+      <a class="ds-nav-link" onclick="show('comp-busca')">Busca</a>
+      <a class="ds-nav-link" onclick="show('comp-trilhas')">Cards de Trilha</a>
+      <a class="ds-nav-link" onclick="show('comp-conteudo')">Cards de Conteúdo</a>
+      <a class="ds-nav-link" onclick="show('comp-qr')">Consulta Rápida</a>
+      <a class="ds-nav-link" onclick="show('comp-ia')">IA Assistencial</a>
+      <a class="ds-nav-link" onclick="show('comp-admin')">Painel Admin</a>
+      <a class="ds-nav-link" onclick="show('comp-perfil')">Segmentação Perfil</a>
+      <a class="ds-nav-link" onclick="show('comp-rodape')">Rodapé e Meta</a>
+    </div>
+
+    <div class="ds-nav-group">
+      <div class="ds-nav-label">Telas</div>
+      <a class="ds-nav-link" onclick="show('tela-inicio')">Página Inicial</a>
+      <a class="ds-nav-link" onclick="show('tela-trilhas')">Lista de Trilhas</a>
+      <a class="ds-nav-link" onclick="show('tela-consulta')">Consulta Rápida</a>
+      <a class="ds-nav-link" onclick="show('tela-busca')">Busca e Resultados</a>
+    </div>
+
+    <div class="ds-nav-group">
+      <div class="ds-nav-label">Referência</div>
+      <a class="ds-nav-link" onclick="show('ref-req')">Rastreabilidade</a>
+      <a class="ds-nav-link" onclick="show('ref-regras')">Regras de Uso</a>
+    </div>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="ds-main">
+
+    <!-- ══════════════════════════════════════════════════════
+         TOKENS — CORES
+    ═══════════════════════════════════════════════════════ -->
+    <section class="ds-section active" id="tokens-cores">
+      <h1 class="ds-page-title">Cores</h1>
+      <p class="ds-page-subtitle">Paleta primitiva e tokens semânticos do Projeto Compressão Segura. Derivada da identidade de plataforma assistencial — confiança clínica (azul profundo) com ação terapêutica (teal) e alerta semântico (âmbar).</p>
+
+      <h2 class="ds-section-title">Paleta primária — Azul institucional</h2>
+      <div class="color-grid">
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#0B1F3A"></div><div class="color-swatch-info"><div class="color-swatch-name">Blue 950</div><div class="color-swatch-hex">#0B1F3A</div><div class="color-swatch-token">--cs-blue-950</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#12305A"></div><div class="color-swatch-info"><div class="color-swatch-name">Blue 900</div><div class="color-swatch-hex">#12305A</div><div class="color-swatch-token">--cs-blue-900</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#1A4278"></div><div class="color-swatch-info"><div class="color-swatch-name">Blue 800</div><div class="color-swatch-hex">#1A4278</div><div class="color-swatch-token">--cs-blue-800</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#2563B0"></div><div class="color-swatch-info"><div class="color-swatch-name">Blue 600</div><div class="color-swatch-hex">#2563B0</div><div class="color-swatch-token">--cs-blue-600</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#5B9BD5"></div><div class="color-swatch-info"><div class="color-swatch-name">Blue 400</div><div class="color-swatch-hex">#5B9BD5</div><div class="color-swatch-token">--cs-blue-400</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#DBE9F8; border:1px solid #eee"></div><div class="color-swatch-info"><div class="color-swatch-name">Blue 100</div><div class="color-swatch-hex">#DBE9F8</div><div class="color-swatch-token">--cs-blue-100</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#EEF5FC; border:1px solid #eee"></div><div class="color-swatch-info"><div class="color-swatch-name">Blue 50</div><div class="color-swatch-hex">#EEF5FC</div><div class="color-swatch-token">--cs-blue-50</div></div></div>
+      </div>
+
+      <h2 class="ds-section-title">Teal — Cuidado e ação positiva</h2>
+      <div class="color-grid">
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#0D5C4A"></div><div class="color-swatch-info"><div class="color-swatch-name">Teal 800</div><div class="color-swatch-hex">#0D5C4A</div><div class="color-swatch-token">--cs-teal-800</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#159A7A"></div><div class="color-swatch-info"><div class="color-swatch-name">Teal 600</div><div class="color-swatch-hex">#159A7A</div><div class="color-swatch-token">--cs-teal-600</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#3EC9A0"></div><div class="color-swatch-info"><div class="color-swatch-name">Teal 400</div><div class="color-swatch-hex">#3EC9A0</div><div class="color-swatch-token">--cs-teal-400</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#C8F0E4; border:1px solid #eee"></div><div class="color-swatch-info"><div class="color-swatch-name">Teal 100</div><div class="color-swatch-hex">#C8F0E4</div><div class="color-swatch-token">--cs-teal-100</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#E5F7F2; border:1px solid #eee"></div><div class="color-swatch-info"><div class="color-swatch-name">Teal 50</div><div class="color-swatch-hex">#E5F7F2</div><div class="color-swatch-token">--cs-teal-50</div></div></div>
+      </div>
+
+      <h2 class="ds-section-title">Âmbar — Sinal de alerta <span class="ds-ref">RA-009 RA-010</span></h2>
+      <div class="color-grid">
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#4A2800"></div><div class="color-swatch-info"><div class="color-swatch-name">Amber 900</div><div class="color-swatch-hex">#4A2800</div><div class="color-swatch-token">--cs-amber-900</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#B96200"></div><div class="color-swatch-info"><div class="color-swatch-name">Amber 600</div><div class="color-swatch-hex">#B96200</div><div class="color-swatch-token">--cs-amber-600</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#E8920A"></div><div class="color-swatch-info"><div class="color-swatch-name">Amber 400</div><div class="color-swatch-hex">#E8920A</div><div class="color-swatch-token">--cs-amber-400</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#FDEAC8; border:1px solid #eee"></div><div class="color-swatch-info"><div class="color-swatch-name">Amber 100</div><div class="color-swatch-hex">#FDEAC8</div><div class="color-swatch-token">--cs-amber-100</div></div></div>
+        <div class="color-swatch"><div class="color-swatch-preview" style="background:#FEF5E4; border:1px solid #eee"></div><div class="color-swatch-info"><div class="color-swatch-name">Amber 50</div><div class="color-swatch-hex">#FEF5E4</div><div class="color-swatch-token">--cs-amber-50</div></div></div>
+      </div>
+
+      <h2 class="ds-section-title">Semânticas e neutros</h2>
+      <table class="semantic-table">
+        <thead><tr><th>Token</th><th>Valor</th><th>Uso</th></tr></thead>
+        <tbody>
+          <tr><td><code>--color-brand</code></td><td><span class="color-dot" style="background:#1A4278"></span>#1A4278</td><td>CTA primário, elementos de marca</td></tr>
+          <tr><td><code>--color-accent</code></td><td><span class="color-dot" style="background:#159A7A"></span>#159A7A</td><td>Temas de trilha, ações secundárias, links de ação</td></tr>
+          <tr><td><code>--color-bg</code></td><td><span class="color-dot" style="background:#FFFFFF; border:1px solid #eee"></span>#FFFFFF</td><td>Fundo de superfícies e cards</td></tr>
+          <tr><td><code>--color-bg-subtle</code></td><td><span class="color-dot" style="background:#F5F5F8; border:1px solid #eee"></span>#F5F5F8</td><td>Fundo de página, áreas de conteúdo denso</td></tr>
+          <tr><td><code>--color-border</code></td><td><span class="color-dot" style="background:#D4D4DC; border:1px solid #eee"></span>#D4D4DC</td><td>Bordas padrão de todos os componentes</td></tr>
+          <tr><td><code>--color-text-primary</code></td><td><span class="color-dot" style="background:#0D0D0E"></span>#0D0D0E</td><td>Corpo de texto, títulos em superfície clara</td></tr>
+          <tr><td><code>--color-text-secondary</code></td><td><span class="color-dot" style="background:#56565E"></span>#56565E</td><td>Metadados, descrições, texto de apoio</td></tr>
+          <tr><td><code>--color-text-tertiary</code></td><td><span class="color-dot" style="background:#9494A0"></span>#9494A0</td><td>Hints, placeholders, separadores</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- TIPOGRAFIA -->
+    <section class="ds-section" id="tokens-tipo">
+      <h1 class="ds-page-title">Tipografia</h1>
+      <p class="ds-page-subtitle">Inter Tight para display (títulos, cabeçalhos, elementos de marca) e Inter para corpo (texto assistencial, interfaces, metadados). Escala com proporção 1.25 — compacta e legível para conteúdo técnico denso.</p>
+
+      <h2 class="ds-section-title">Famílias tipográficas</h2>
+      <div class="comp-preview">
+        <div style="margin-bottom: var(--space-6);">
+          <p style="font-size: var(--text-xs); color: var(--color-text-tertiary); font-family: monospace; margin-bottom: var(--space-2);">--font-display: 'Inter Tight'</p>
+          <p style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 700; color: var(--cs-blue-900); line-height: 1.2;">Compressão Segura — Cuidado pós-procedimento</p>
+          <p style="font-family: 'Inter Tight', sans-serif; font-size: 18px; font-weight: 600; color: var(--cs-blue-800); margin-top: 4px;">Plataforma de suporte instrucional baseado em evidências</p>
+        </div>
+        <div>
+          <p style="font-size: var(--text-xs); color: var(--color-text-tertiary); font-family: monospace; margin-bottom: var(--space-2);">--font-body: 'Inter'</p>
+          <p style="font-family: 'Inter', sans-serif; font-size: 15px; color: var(--color-text-primary); line-height: 1.65; max-width: 560px;">Conteúdo científico e instrucional baseado em evidências para profissionais de saúde e usuários gerais, promovendo segurança e qualidade assistencial nos cuidados pós-procedimentos hemodinâmicos.</p>
+        </div>
+      </div>
+
+      <h2 class="ds-section-title">Escala tipográfica</h2>
+      <div class="type-scale">
+        <div class="type-row"><div class="type-meta"><div class="type-meta-name">Display / H1</div><div class="type-meta-spec">Inter Tight 700 38px / 1.15</div></div><div class="type-sample" style="font-family: var(--font-display); font-size: 38px; font-weight: 700; line-height: 1.15; color: var(--cs-blue-900);">Cuidado pós-procedimento</div></div>
+        <div class="type-row"><div class="type-meta"><div class="type-meta-name">Heading / H2</div><div class="type-meta-spec">Inter Tight 700 30px / 1.2</div></div><div class="type-sample" style="font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.2; color: var(--cs-blue-900);">Trilhas instrucionais</div></div>
+        <div class="type-row"><div class="type-meta"><div class="type-meta-name">H3 / Card title</div><div class="type-meta-spec">Inter Tight 600 24px / 1.3</div></div><div class="type-sample" style="font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--cs-blue-900);">Cuidados com o curativo</div></div>
+        <div class="type-row"><div class="type-meta"><div class="type-meta-name">H4 / Section</div><div class="type-meta-spec">Inter Tight 600 20px / 1.4</div></div><div class="type-sample" style="font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--cs-blue-900);">Sinais de alerta</div></div>
+        <div class="type-row"><div class="type-meta"><div class="type-meta-name">H5 / Component</div><div class="type-meta-spec">Inter Tight 600 17px / 1.4</div></div><div class="type-sample" style="font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--cs-blue-900);">Consulta rápida — Compressão femoral</div></div>
+        <div class="type-row"><div class="type-meta"><div class="type-meta-name">Body base</div><div class="type-meta-spec">Inter 400 15px / 1.65</div></div><div class="type-sample" style="font-size: 15px; line-height: 1.65; color: var(--color-text-primary); max-width: 480px;">Texto instrucional principal. Utilizado no corpo de conteúdos científicos, orientações e respostas da IA Assistencial. Deve preservar legibilidade em leitura prolongada.</div></div>
+        <div class="type-row"><div class="type-meta"><div class="type-meta-name">Body sm</div><div class="type-meta-spec">Inter 400 13px / 1.6</div></div><div class="type-sample" style="font-size: 13px; line-height: 1.6; color: var(--color-text-secondary);">Metadados, descrições de trilha, resumos em cards, texto secundário de interface.</div></div>
+        <div class="type-row"><div class="type-meta"><div class="type-meta-name">Label / Caption</div><div class="type-meta-spec">Inter 500 11px / 1.4 — uppercase</div></div><div class="type-sample" style="font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-tertiary);">Categoria · Tipo de conteúdo · Perfil</div></div>
+      </div>
+    </section>
+
+    <!-- ESPAÇAMENTO -->
+    <section class="ds-section" id="tokens-espaco">
+      <h1 class="ds-page-title">Espaçamento</h1>
+      <p class="ds-page-subtitle">Escala em múltiplos de 4px. Tokens nomeados por número de unidades (space-1 = 4px). Use sempre os tokens — nunca valores arbitrários.</p>
+      <div class="space-grid">
+        <div class="space-row"><div class="space-label">space-1</div><div class="space-bar-wrap"><div class="space-bar" style="width:4px"></div></div><div class="space-value">4px</div></div>
+        <div class="space-row"><div class="space-label">space-2</div><div class="space-bar-wrap"><div class="space-bar" style="width:8px"></div></div><div class="space-value">8px</div></div>
+        <div class="space-row"><div class="space-label">space-3</div><div class="space-bar-wrap"><div class="space-bar" style="width:12px"></div></div><div class="space-value">12px</div></div>
+        <div class="space-row"><div class="space-label">space-4</div><div class="space-bar-wrap"><div class="space-bar" style="width:16px"></div></div><div class="space-value">16px</div></div>
+        <div class="space-row"><div class="space-label">space-5</div><div class="space-bar-wrap"><div class="space-bar" style="width:20px"></div></div><div class="space-value">20px</div></div>
+        <div class="space-row"><div class="space-label">space-6</div><div class="space-bar-wrap"><div class="space-bar" style="width:24px"></div></div><div class="space-value">24px</div></div>
+        <div class="space-row"><div class="space-label">space-8</div><div class="space-bar-wrap"><div class="space-bar" style="width:32px"></div></div><div class="space-value">32px</div></div>
+        <div class="space-row"><div class="space-label">space-10</div><div class="space-bar-wrap"><div class="space-bar" style="width:40px"></div></div><div class="space-value">40px</div></div>
+        <div class="space-row"><div class="space-label">space-12</div><div class="space-bar-wrap"><div class="space-bar" style="width:48px"></div></div><div class="space-value">48px</div></div>
+        <div class="space-row"><div class="space-label">space-16</div><div class="space-bar-wrap"><div class="space-bar" style="width:64px"></div></div><div class="space-value">64px</div></div>
+      </div>
+    </section>
+
+    <!-- RAIOS E SOMBRAS -->
+    <section class="ds-section" id="tokens-raios">
+      <h1 class="ds-page-title">Raios e Sombras</h1>
+      <p class="ds-page-subtitle">Raios definem a personalidade visual — arredondado mas não infantil, clínico mas não frio. Sombras são leves e estruturais, nunca decorativas.</p>
+      <h2 class="ds-section-title">Border radius</h2>
+      <div class="radius-grid">
+        <div class="radius-item"><div class="radius-box" style="border-radius:4px"></div><div class="radius-name">sm</div><div class="radius-val">4px — badges, código</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:8px"></div><div class="radius-name">md</div><div class="radius-val">8px — botões, inputs</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:12px"></div><div class="radius-name">lg</div><div class="radius-val">12px — cards, panels</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:16px"></div><div class="radius-name">xl</div><div class="radius-val">16px — modais, hero</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:24px"></div><div class="radius-name">2xl</div><div class="radius-val">24px — hero seções</div></div>
+        <div class="radius-item"><div class="radius-box" style="border-radius:9999px; width:72px; height:32px; margin-top:20px"></div><div class="radius-name">full</div><div class="radius-val">9999px — pills, tags</div></div>
+      </div>
+      <h2 class="ds-section-title">Sombras</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-5)">
+        <div style="background:var(--cs-white);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:0 1px 3px rgba(11,31,58,.06),0 1px 2px rgba(11,31,58,.04);text-align:center"><div style="font-size:var(--text-sm);font-weight:500;margin-bottom:4px">shadow-sm</div><div style="font-size:var(--text-xs);color:var(--color-text-tertiary)">hover em cards</div></div>
+        <div style="background:var(--cs-white);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:0 4px 12px rgba(11,31,58,.08),0 2px 4px rgba(11,31,58,.04);text-align:center"><div style="font-size:var(--text-sm);font-weight:500;margin-bottom:4px">shadow-md</div><div style="font-size:var(--text-xs);color:var(--color-text-tertiary)">cards elevados, busca</div></div>
+        <div style="background:var(--cs-white);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:0 8px 24px rgba(11,31,58,.10),0 4px 8px rgba(11,31,58,.05);text-align:center"><div style="font-size:var(--text-sm);font-weight:500;margin-bottom:4px">shadow-lg</div><div style="font-size:var(--text-xs);color:var(--color-text-tertiary)">dropdowns, modais</div></div>
+      </div>
+    </section>
+
+    <!-- BOTÕES -->
+    <section class="ds-section" id="comp-botoes">
+      <h1 class="ds-page-title">Botões</h1>
+      <p class="ds-page-subtitle">Hierarquia clara: primário para ação principal por tela, acento para CTAs de navegação (ex: "Acessar trilha"), outline para ações secundárias, ghost para ações terciárias e destrutivo apenas para ações administrativas irreversíveis.</p>
+      <h2 class="ds-section-title">Variantes</h2>
+      <div class="comp-preview">
+        <div class="btn-row">
+          <button class="btn btn-primary">Acessar conteúdo</button>
+          <button class="btn btn-accent">Acessar trilha</button>
+          <button class="btn btn-outline">Ver fontes</button>
+          <button class="btn btn-ghost">Limpar filtros</button>
+          <button class="btn btn-danger">Arquivar conteúdo</button>
+        </div>
+      </div>
+      <div class="comp-spec">btn-primary · btn-accent · btn-outline · btn-ghost · btn-danger</div>
+      <h2 class="ds-section-title">Tamanhos</h2>
+      <div class="comp-preview">
+        <div class="btn-row" style="align-items:center">
+          <button class="btn btn-primary btn-sm">Buscar</button>
+          <button class="btn btn-primary">Buscar</button>
+          <button class="btn btn-primary btn-lg">Buscar</button>
+        </div>
+      </div>
+      <div class="comp-spec">btn-sm (32px) · padrão (38px) · btn-lg (46px)</div>
+      <h2 class="ds-section-title">Em fundo escuro (cabeçalho)</h2>
+      <div class="comp-preview dark">
+        <div class="btn-row">
+          <button class="btn btn-accent">Acessar IA</button>
+          <button class="btn" style="background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);padding:9px 20px;border-radius:8px">Entrar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BADGES -->
+    <section class="ds-section" id="comp-badges">
+      <h1 class="ds-page-title">Badges e Status</h1>
+      <p class="ds-page-subtitle">Badges comunicam categoria, perfil de usuário e estado de conteúdo. O sistema de status reflete diretamente o RF-038 (rascunho → em revisão → aprovado → publicado → arquivado).</p>
+      <h2 class="ds-section-title">Badges de categoria e perfil</h2>
+      <div class="comp-preview">
+        <div class="flex gap-3" style="flex-wrap:wrap">
+          <span class="badge badge-blue"><span class="badge-dot"></span>Profissional de saúde</span>
+          <span class="badge badge-teal"><span class="badge-dot"></span>Usuário geral</span>
+          <span class="badge badge-amber">Sinal de alerta</span>
+          <span class="badge badge-red">Urgência</span>
+          <span class="badge badge-green">Baseado em evidências</span>
+          <span class="badge badge-gray">Referência científica</span>
+        </div>
+      </div>
+      <h2 class="ds-section-title">Status de conteúdo <span class="ds-ref">RF-038</span></h2>
+      <div class="comp-preview">
+        <div class="flex gap-3" style="flex-wrap:wrap">
+          <span class="badge status-rascunho">Rascunho</span>
+          <span class="badge status-revisao"><span class="badge-dot"></span>Em revisão</span>
+          <span class="badge status-aprovado"><span class="badge-dot"></span>Aprovado</span>
+          <span class="badge status-publicado"><span class="badge-dot"></span>Publicado</span>
+          <span class="badge status-arquivado">Arquivado</span>
+        </div>
+      </div>
+      <div class="comp-spec">Regra: apenas conteúdos com status "Publicado" são exibidos ao público final (RF-037, RN-008)</div>
+    </section>
+
+    <!-- INPUTS -->
+    <section class="ds-section" id="comp-inputs">
+      <h1 class="ds-page-title">Campos e Filtros</h1>
+      <p class="ds-page-subtitle">Campos de formulário para criação e edição de conteúdo (área admin) e filtros para busca e navegação por trilhas.</p>
+      <h2 class="ds-section-title">Campos de texto</h2>
+      <div class="comp-preview">
+        <div style="display:flex;flex-direction:column;gap:var(--space-4);max-width:480px">
+          <div class="input-wrap"><label class="input-label">Título do conteúdo</label><input class="input" type="text" placeholder="Ex: Cuidados com o curativo após cateterismo" value="Compressão do sítio de punção femoral"><div class="input-hint">Título exibido publicamente. Use linguagem clara e objetiva.</div></div>
+          <div class="input-wrap"><label class="input-label">Busca</label><input class="input input-search" type="text" placeholder="Buscar por tema, procedimento ou categoria..."></div>
+          <div class="input-wrap"><label class="input-label">Campo com erro</label><input class="input error" type="text" value=""><div class="input-error-msg">Este campo é obrigatório para publicação.</div></div>
+        </div>
+      </div>
+      <h2 class="ds-section-title">Select e textarea</h2>
+      <div class="comp-preview">
+        <div class="input-grid" style="max-width:560px">
+          <div class="input-wrap"><label class="input-label">Categoria</label><select class="select"><option>Compressão femoral</option><option>Compressão radial</option><option>Cuidados pós-alta</option></select></div>
+          <div class="input-wrap"><label class="input-label">Perfil do usuário</label><select class="select"><option>Profissional de saúde</option><option>Paciente / usuário geral</option><option>Ambos</option></select></div>
+          <div class="input-wrap" style="grid-column:1/-1"><label class="input-label">Resumo</label><textarea class="textarea" placeholder="Breve descrição da finalidade do conteúdo (até 200 caracteres)..."></textarea></div>
+        </div>
+      </div>
+      <h2 class="ds-section-title">Barra de filtros <span class="ds-ref">RF-023</span></h2>
+      <div class="comp-preview muted">
+        <div class="filter-bar">
+          <span class="filter-label">Filtrar por:</span>
+          <button class="filter-btn active">Todos</button>
+          <button class="filter-btn">Profissional</button>
+          <button class="filter-btn">Usuário geral</button>
+          <button class="filter-btn">Científico</button>
+          <button class="filter-btn">Instrucional</button>
+          <span class="filter-clear">Limpar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTAS -->
+    <section class="ds-section" id="comp-alertas">
+      <h1 class="ds-page-title">Alertas</h1>
+      <p class="ds-page-subtitle">Três variantes com hierarquia semântica clara. O Sinal de Alerta é o elemento de assinatura visual do projeto — inconfundível por cor, forma e tipografia. Nunca depende apenas da cor para comunicar risco (RA-009).</p>
+      <h2 class="ds-section-title">Sinal de alerta <span class="ds-ref">RA-009 RA-010 RN-006</span></h2>
+      <div class="comp-preview muted">
+        <div class="alert-sinal">
+          <div class="alert-sinal-icon">!</div>
+          <div class="alert-sinal-body">
+            <div class="alert-sinal-title">Sinal de alerta</div>
+            <div class="alert-sinal-text">Este sinal indica necessidade de avaliação por profissional de saúde. Procure uma unidade de saúde ou serviço de urgência conforme orientação apresentada.</div>
+            <div class="alert-sinal-action"><button class="btn-alert">Procurar atendimento</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="comp-spec">Uso: Consulta Rápida (Wireframe 05), Orientações ao Paciente (Wireframe 08), Fluxo 04 e Fluxo 07. Borda esquerda 5px âmbar-600. Nunca remover o ícone "!" — garante comunicação sem dependência de cor.</div>
+      <h2 class="ds-section-title">Aviso institucional <span class="ds-ref">RF-035</span></h2>
+      <div class="comp-preview muted">
+        <div class="alert-institucional">As informações disponibilizadas nesta plataforma <strong>não substituem avaliação, diagnóstico ou acompanhamento realizado por profissional de saúde.</strong></div>
+      </div>
+      <h2 class="ds-section-title">Limite de uso da IA <span class="ds-ref">RIA-005 RIA-006</span></h2>
+      <div class="comp-preview muted">
+        <div class="alert-ia"><strong>Este recurso não substitui avaliação profissional, prescrição ou atendimento.</strong> As respostas são baseadas em conteúdos curados e revisados da plataforma. Em situações de risco, procure atendimento imediatamente.</div>
+      </div>
+    </section>
+
+    <!-- CABEÇALHO -->
+    <section class="ds-section" id="comp-header">
+      <h1 class="ds-page-title">Cabeçalho global</h1>
+      <p class="ds-page-subtitle">Presente em todas as 9 telas aprovadas (Wireframe 01–09). Fundo azul-950 com navegação principal, busca integrada e identidade de marca. A busca expande ao receber foco (RF-003, RB-001).</p>
+      <div class="comp-preview dark" style="padding:0">
+        <div class="header-cs">
+          <div class="header-logo">Compressão<span> Segura</span></div>
+          <nav class="header-nav">
+            <a class="header-nav-link active">Início</a>
+            <a class="header-nav-link">Trilhas</a>
+            <a class="header-nav-link">Conteúdos</a>
+            <a class="header-nav-link">Consulta</a>
+            <a class="header-nav-link">IA</a>
+            <a class="header-nav-link">Busca</a>
+          </nav>
+          <div class="header-search">
+            <input class="header-search-input" type="text" placeholder="Buscar...">
+          </div>
+        </div>
+      </div>
+      <div class="comp-spec">height: 60px · background: --cs-blue-950 · logo: Inter Tight 700 · nav: Inter 400 13px · busca: expand on focus 200px → 260px</div>
+    </section>
+
+    <!-- BUSCA PRINCIPAL -->
+    <section class="ds-section" id="comp-busca">
+      <h1 class="ds-page-title">Busca principal</h1>
+      <p class="ds-page-subtitle">Campo de busca hero para a página inicial (RF-003, RB-001). Centraliza a entrada principal do usuário e expressa a clareza da plataforma.</p>
+      <div class="comp-preview muted" style="padding: var(--space-10) var(--space-8)">
+        <div style="max-width: 600px; margin: 0 auto">
+          <div class="search-hero">
+            <input type="text" placeholder="Buscar por tema, procedimento, cuidado pós-alta...">
+            <button class="btn btn-primary">Buscar</button>
+          </div>
+          <div style="margin-top: var(--space-4); display:flex; gap: var(--space-3); flex-wrap:wrap">
+            <span style="font-size:var(--text-xs);color:var(--color-text-tertiary)">Sugestões:</span>
+            <span style="font-size:var(--text-xs);color:var(--cs-blue-700);cursor:pointer">Compressão femoral</span>
+            <span style="font-size:var(--text-xs);color:var(--cs-blue-700);cursor:pointer">Sinais de alerta</span>
+            <span style="font-size:var(--text-xs);color:var(--cs-blue-700);cursor:pointer">Cuidados pós-alta</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARDS DE TRILHA -->
+    <section class="ds-section" id="comp-trilhas">
+      <h1 class="ds-page-title">Cards de Trilha</h1>
+      <p class="ds-page-subtitle">Organizadores temáticos do conhecimento (RF-006 a RF-010). A linguagem nunca deve remeter a "curso", "aula" ou "módulo educacional" (RN-002, RN-003).</p>
+      <div class="comp-preview muted">
+        <div class="trilha-grid">
+          <div class="trilha-card">
+            <div class="trilha-icon">🫀</div>
+            <div class="trilha-body">
+              <div class="trilha-theme">Acesso vascular</div>
+              <div class="trilha-title">Compressão e hemostasia pós-cateterismo femoral</div>
+              <div class="trilha-desc">Organiza conteúdos sobre técnicas de compressão, tempo de hemostasia, cuidados com o sítio de punção e orientações de alta para procedimentos com acesso femoral.</div>
+              <div class="trilha-meta"><span>12 conteúdos</span><span>·</span><span>Profissional / Paciente</span><span>·</span><span>Atualizado em 10/06/2025</span></div>
+            </div>
+            <div class="trilha-arrow">→</div>
+          </div>
+          <div class="trilha-card">
+            <div class="trilha-icon">💉</div>
+            <div class="trilha-body">
+              <div class="trilha-theme">Acesso radial</div>
+              <div class="trilha-title">Cuidados pós-procedimento por acesso radial</div>
+              <div class="trilha-desc">Reúne informações sobre compressão do rádio, bandagem compressiva, vigilância neurovascular e critérios de alta após intervenções coronárias por via radial.</div>
+              <div class="trilha-meta"><span>8 conteúdos</span><span>·</span><span>Profissional</span><span>·</span><span>Atualizado em 05/06/2025</span></div>
+            </div>
+            <div class="trilha-arrow">→</div>
+          </div>
+        </div>
+      </div>
+      <div class="comp-spec">Hover: border-color → --cs-blue-400 · box-shadow-md · translateY(-1px). Ícone: 44×44px, --cs-blue-50 bg. Tema: Inter 11px 500 uppercase teal-700.</div>
+    </section>
+
+    <!-- CARDS DE CONTEÚDO -->
+    <section class="ds-section" id="comp-conteudo">
+      <h1 class="ds-page-title">Cards de Conteúdo</h1>
+      <p class="ds-page-subtitle">Usados em resultados de busca (Wireframe 06), lista de conteúdos de trilha (Wireframe 03) e conteúdos relacionados (Wireframe 04). Sempre com metadados de atualização (RB-004, RF-012).</p>
+      <div class="comp-preview muted">
+        <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+          <div class="content-card">
+            <div class="content-card-eyebrow">Compressão femoral · Instrucional</div>
+            <div class="content-card-title">Técnica de compressão manual no sítio de punção femoral: evidências e cuidados essenciais</div>
+            <div class="content-card-summary">Aborda as principais evidências sobre tempo de compressão, pressão adequada, sinais de hematoma e protocolo de alta segura após cateterismo cardíaco por via femoral.</div>
+            <div class="content-card-meta">
+              <span class="badge badge-blue">Profissional</span>
+              <span class="badge badge-gray">Científico</span>
+              <span style="font-size:var(--text-xs);color:var(--color-text-tertiary)">Atualizado 10/06/2025</span>
+              <span style="font-size:var(--text-xs);color:var(--color-text-tertiary)">· 8 min de leitura</span>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="content-card-eyebrow">Pós-alta · Orientações ao paciente</div>
+            <div class="content-card-title">O que observar em casa após cateterismo cardíaco</div>
+            <div class="content-card-summary">Informações em linguagem acessível sobre cuidados no domicílio, sinais de alerta que exigem retorno ao serviço de saúde e dúvidas frequentes dos pacientes.</div>
+            <div class="content-card-meta">
+              <span class="badge badge-teal">Usuário geral</span>
+              <span style="font-size:var(--text-xs);color:var(--color-text-tertiary)">Atualizado 08/06/2025</span>
+              <span style="font-size:var(--text-xs);color:var(--color-text-tertiary)">· 4 min de leitura</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSULTA RÁPIDA -->
+    <section class="ds-section" id="comp-qr">
+      <h1 class="ds-page-title">Consulta Rápida</h1>
+      <p class="ds-page-subtitle">Itens de consulta em formato acordeão — resposta objetiva e escaneável (RF-018). Quando o item envolve risco clínico, o bloco Sinal de Alerta é exibido antes da resposta (Fluxo 04).</p>
+      <div class="comp-preview muted">
+        <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+          <div class="qr-item open">
+            <div class="qr-item-header" onclick="this.closest('.qr-item').classList.toggle('open')">
+              <span class="qr-item-q">Qual o tempo ideal de compressão após retirada do introdutor femoral?</span>
+              <span class="qr-item-chevron">⌄</span>
+            </div>
+            <div class="qr-item-body">
+              <div class="alert-sinal" style="margin-bottom:var(--space-4)">
+                <div class="alert-sinal-icon">!</div>
+                <div class="alert-sinal-body">
+                  <div class="alert-sinal-title">Sinal de alerta</div>
+                  <div class="alert-sinal-text">Sangramento ativo, hematoma em expansão ou dor intensa no sítio de punção exigem avaliação imediata por profissional de saúde.</div>
+                </div>
+              </div>
+              O tempo recomendado é de 15 a 20 minutos de compressão manual contínua, com verificação a cada 5 minutos. Em pacientes anticoagulados, o tempo pode ser maior conforme protocolo institucional. Consulte o protocolo do serviço e avalie individualmente.
+              <div><a class="qr-link">Ver conteúdo completo →</a></div>
+            </div>
+          </div>
+          <div class="qr-item">
+            <div class="qr-item-header" onclick="this.closest('.qr-item').classList.toggle('open')">
+              <span class="qr-item-q">O paciente pode caminhar logo após o procedimento por via radial?</span>
+              <span class="qr-item-chevron">⌄</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IA ASSISTENCIAL -->
+    <section class="ds-section" id="comp-ia">
+      <h1 class="ds-page-title">IA Assistencial</h1>
+      <p class="ds-page-subtitle">Interface de consulta à IA baseada em conteúdos curados. Sempre exibe aviso de uso, fontes utilizadas e orienta para atendimento profissional quando necessário (RIA-001 a RIA-010).</p>
+      <div class="comp-preview muted">
+        <div class="alert-ia mb-4">
+          <strong>Este recurso não substitui avaliação profissional, prescrição ou atendimento.</strong> As respostas são baseadas em conteúdos curados da plataforma.
+        </div>
+        <div class="ia-container">
+          <div class="ia-response">
+            <div class="ia-response-label">Resposta</div>
+            A compressão do sítio de punção femoral deve ser mantida por 15 a 20 minutos após a retirada do introdutor, com avaliação periódica a cada 5 minutos. Em pacientes que receberam anticoagulação plena, o tempo pode ser ampliado conforme protocolo. Sinais como hematoma em expansão, dor intensa ou sangramento ativo exigem avaliação imediata.
+          </div>
+          <div class="ia-sources">
+            <div class="ia-sources-label">Fontes utilizadas</div>
+            <div class="ia-source-item"><div class="ia-source-dot"></div><span>Compressão e hemostasia pós-cateterismo femoral — Conteúdo curado #12</span></div>
+            <div class="ia-source-item"><div class="ia-source-dot"></div><span>Cuidados pós-procedimento por acesso femoral — Protocolo institucional</span></div>
+            <div class="ia-source-item"><div class="ia-source-dot"></div><span>Referência Científica: ACC/AHA 2021 Guideline for Coronary Artery Revascularization</span></div>
+          </div>
+          <div class="ia-input-row">
+            <input class="input" type="text" placeholder="Nova pergunta ou necessidade informacional...">
+            <button class="btn btn-accent btn-sm">Enviar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINEL ADMIN -->
+    <section class="ds-section" id="comp-admin">
+      <h1 class="ds-page-title">Painel administrativo</h1>
+      <p class="ds-page-subtitle">Interface de gestão de conteúdos com rastreabilidade editorial completa (RF-036 a RF-040). Apenas usuários autorizados têm acesso (RNF-007, RNF-008).</p>
+      <div class="comp-preview">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)">
+          <div class="flex gap-3 items-center">
+            <input class="input input-search" type="text" placeholder="Buscar conteúdo..." style="width:220px">
+            <select class="select" style="width:140px"><option>Todos os status</option><option>Rascunho</option><option>Em revisão</option><option>Publicado</option></select>
+          </div>
+          <button class="btn btn-primary">+ Novo conteúdo</button>
+        </div>
+        <table class="admin-table">
+          <thead><tr><th>Título</th><th>Categoria</th><th>Status</th><th>Atualização</th><th>Ações</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:500">Compressão manual: técnica e evidências</td><td><span class="badge badge-blue badge-sm" style="font-size:10px">Femoral</span></td><td><span class="badge status-publicado" style="font-size:10px"><span class="badge-dot"></span>Publicado</span></td><td style="color:var(--color-text-secondary)">10/06/2025</td><td><div class="admin-actions"><button class="admin-action-btn">Editar</button><button class="admin-action-btn">Visualizar</button></div></td></tr>
+            <tr><td style="font-weight:500">Cuidados pós-alta: orientações ao paciente</td><td><span class="badge badge-teal" style="font-size:10px">Pós-alta</span></td><td><span class="badge status-revisao" style="font-size:10px"><span class="badge-dot"></span>Em revisão</span></td><td style="color:var(--color-text-secondary)">08/06/2025</td><td><div class="admin-actions"><button class="admin-action-btn">Revisar</button><button class="admin-action-btn">Editar</button></div></td></tr>
+            <tr><td style="font-weight:500">Vigilância neurovascular — acesso radial</td><td><span class="badge badge-blue" style="font-size:10px">Radial</span></td><td><span class="badge status-rascunho" style="font-size:10px">Rascunho</span></td><td style="color:var(--color-text-secondary)">06/06/2025</td><td><div class="admin-actions"><button class="admin-action-btn">Editar</button><button class="admin-action-btn">Arquivar</button></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="comp-spec">Rastreabilidade editorial: responsável pela revisão · categoria profissional · data da revisão — campos obrigatórios antes de "Aprovado" (Wireframe 09, Fluxo 08)</div>
+    </section>
+
+    <!-- SEGMENTAÇÃO DE PERFIL -->
+    <section class="ds-section" id="comp-perfil">
+      <h1 class="ds-page-title">Segmentação de perfil</h1>
+      <p class="ds-page-subtitle">Bloco da página inicial que direciona o usuário ao conjunto de caminhos mais relevante para seu perfil (Fluxo 01). Não restringe o acesso aos demais módulos (RF-005).</p>
+      <div class="comp-preview muted" style="padding:var(--space-8)">
+        <p style="text-align:center;font-size:var(--text-sm);color:var(--color-text-secondary);margin-bottom:var(--space-5)">Como podemos ajudar você hoje?</p>
+        <div class="perfil-grid">
+          <div class="perfil-card selected">
+            <div class="perfil-emoji">🩺</div>
+            <div class="perfil-title">Sou profissional de saúde</div>
+            <div class="perfil-desc">Conteúdos científicos, trilhas instrucionais e consulta rápida assistencial</div>
+          </div>
+          <div class="perfil-card">
+            <div class="perfil-emoji">🏠</div>
+            <div class="perfil-title">Sou paciente, familiar ou cuidador</div>
+            <div class="perfil-desc">Orientações em linguagem clara, cuidados em casa e sinais de alerta</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RODAPÉ E META -->
+    <section class="ds-section" id="comp-rodape">
+      <h1 class="ds-page-title">Rodapé e metadados</h1>
+      <p class="ds-page-subtitle">Rodapé institucional obrigatório em orientações ao paciente (RF-035, RN-006) e metadados de conteúdo com tempo de leitura (RF-012, Fluxo 03).</p>
+      <h2 class="ds-section-title">Rodapé institucional</h2>
+      <div class="comp-preview dark" style="padding:0">
+        <div class="footer-institucional">As informações disponibilizadas nesta plataforma <strong>não substituem avaliação, diagnóstico ou acompanhamento realizado por profissional de saúde.</strong> Em caso de dúvida ou sinal de alerta, procure atendimento profissional imediatamente.</div>
+      </div>
+      <h2 class="ds-section-title">Metadados de conteúdo <span class="ds-ref">RF-012</span></h2>
+      <div class="comp-preview">
+        <div class="meta-row">
+          <span class="badge badge-blue">Profissional de saúde</span>
+          <span class="badge badge-gray">Científico</span>
+          <span class="meta-divider"></span>
+          <span class="meta-reading-time">⏱ 8 min de leitura</span>
+          <span class="meta-divider"></span>
+          <span style="font-size:var(--text-xs);color:var(--color-text-tertiary)">Atualizado em 10/06/2025</span>
+        </div>
+        <div style="margin-top:var(--space-2)">
+          <div class="breadcrumb">
+            <span class="breadcrumb-item">Trilhas</span>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-item">Compressão femoral</span>
+            <span class="breadcrumb-sep">›</span>
+            <span class="breadcrumb-item current">Técnica de compressão manual</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         TELAS
+    ═══════════════════════════════════════════════════════ -->
+    <section class="ds-section" id="tela-inicio">
+      <h1 class="ds-page-title">Tela — Página Inicial</h1>
+      <p class="ds-page-subtitle">Wireframe 01 com Design System aplicado. Entrada principal com busca em destaque, segmentação de perfil e acesso rápido aos 6 módulos principais (RF-001 a RF-005).</p>
+      <div style="background:var(--cs-gray-50);border:1px solid var(--color-border);border-radius:var(--radius-xl);overflow:hidden">
+        <!-- Header -->
+        <div class="header-cs" style="border-radius:0">
+          <div class="header-logo">Compressão<span> Segura</span></div>
+          <nav class="header-nav">
+            <a class="header-nav-link active">Início</a>
+            <a class="header-nav-link">Trilhas</a>
+            <a class="header-nav-link">Conteúdos</a>
+            <a class="header-nav-link">Consulta</a>
+            <a class="header-nav-link">IA</a>
+            <a class="header-nav-link">Busca</a>
+          </nav>
+          <div class="header-search"><input class="header-search-input" placeholder="Buscar..."></div>
+        </div>
+        <!-- Hero -->
+        <div class="hero-section" style="border-radius:0">
+          <div class="hero-eyebrow">Plataforma de apoio assistencial</div>
+          <div class="hero-title">Cuidado pós-procedimento<br><span>baseado em evidências</span></div>
+          <div class="hero-subtitle">Conteúdo científico e instrucional para profissionais de saúde, pacientes e cuidadores nos cuidados após procedimentos hemodinâmicos.</div>
+          <div style="max-width:580px;margin:0 auto">
+            <div class="search-hero">
+              <input type="text" placeholder="Buscar por tema, procedimento, cuidado pós-alta...">
+              <button class="btn btn-accent">Buscar</button>
+            </div>
+          </div>
+          <p style="margin-top:var(--space-5);font-size:var(--text-sm);color:rgba(255,255,255,.5)">Como podemos ajudar você hoje?</p>
+          <div class="perfil-grid" style="max-width:500px;margin:var(--space-4) auto 0">
+            <div style="background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:var(--radius-xl);padding:var(--space-5);text-align:center;cursor:pointer;transition:all .15s">
+              <div style="font-size:24px;margin-bottom:8px">🩺</div>
+              <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:600;color:var(--cs-white);margin-bottom:4px">Sou profissional de saúde</div>
+              <div style="font-size:var(--text-xs);color:rgba(255,255,255,.6)">Trilhas, consulta rápida e IA Assistencial</div>
+            </div>
+            <div style="background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:var(--radius-xl);padding:var(--space-5);text-align:center;cursor:pointer;transition:all .15s">
+              <div style="font-size:24px;margin-bottom:8px">🏠</div>
+              <div style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:600;color:var(--cs-white);margin-bottom:4px">Sou paciente ou cuidador</div>
+              <div style="font-size:var(--text-xs);color:rgba(255,255,255,.6)">Orientações claras e sinais de alerta</div>
+            </div>
+          </div>
+          <div class="acesso-rapido-grid" style="max-width:680px;margin:var(--space-8) auto 0">
+            <div class="acesso-card"><div class="acesso-card-icon">⚡</div><div class="acesso-card-label">Consulta rápida</div></div>
+            <div class="acesso-card"><div class="acesso-card-icon">📚</div><div class="acesso-card-label">Trilhas instrucionais</div></div>
+            <div class="acesso-card"><div class="acesso-card-icon">👤</div><div class="acesso-card-label">Para o paciente</div></div>
+            <div class="acesso-card"><div class="acesso-card-icon">🤖</div><div class="acesso-card-label">IA Assistencial</div></div>
+            <div class="acesso-card"><div class="acesso-card-icon">📄</div><div class="acesso-card-label">Conteúdos científicos</div></div>
+            <div class="acesso-card"><div class="acesso-card-icon">🚨</div><div class="acesso-card-label">Sinais de alerta</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA TRILHAS -->
+    <section class="ds-section" id="tela-trilhas">
+      <h1 class="ds-page-title">Tela — Lista de Trilhas Instrucionais</h1>
+      <p class="ds-page-subtitle">Wireframe 02 aplicado. Organizadores temáticos com filtros de perfil e tipo. Nunca usar linguagem de "curso", "aula" ou "percurso formativo" (RN-002, RN-003, RF-010).</p>
+      <div style="background:var(--cs-gray-50);border:1px solid var(--color-border);border-radius:var(--radius-xl);overflow:hidden">
+        <div class="header-cs" style="border-radius:0">
+          <div class="header-logo">Compressão<span> Segura</span></div>
+          <nav class="header-nav">
+            <a class="header-nav-link">Início</a>
+            <a class="header-nav-link active">Trilhas</a>
+            <a class="header-nav-link">Conteúdos</a>
+            <a class="header-nav-link">Consulta</a>
+            <a class="header-nav-link">IA</a>
+            <a class="header-nav-link">Busca</a>
+          </nav>
+          <div class="header-search"><input class="header-search-input" placeholder="Buscar..."></div>
+        </div>
+        <div style="padding:var(--space-8)">
+          <div style="margin-bottom:var(--space-6)">
+            <h2 style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;color:var(--cs-blue-900);margin-bottom:var(--space-2)">Trilhas instrucionais</h2>
+            <p style="font-size:var(--text-sm);color:var(--color-text-secondary)">Organizadores temáticos do conhecimento em cuidados pós-procedimentos hemodinâmicos.</p>
+          </div>
+          <div class="filter-bar mb-6">
+            <span class="filter-label">Filtrar por:</span>
+            <button class="filter-btn active">Todos</button>
+            <button class="filter-btn">Profissional</button>
+            <button class="filter-btn">Paciente / cuidador</button>
+            <button class="filter-btn">Científico</button>
+            <button class="filter-btn">Instrucional</button>
+            <span class="filter-clear">Limpar</span>
+          </div>
+          <div class="trilha-grid">
+            <div class="trilha-card">
+              <div class="trilha-icon">🫀</div>
+              <div class="trilha-body">
+                <div class="trilha-theme">Acesso vascular</div>
+                <div class="trilha-title">Compressão e hemostasia pós-cateterismo femoral</div>
+                <div class="trilha-desc">Organiza conteúdos sobre técnicas de compressão, tempo de hemostasia e cuidados com o sítio de punção para procedimentos por acesso femoral.</div>
+                <div class="trilha-meta"><span>12 conteúdos</span><span>·</span><span class="badge badge-blue" style="font-size:10px">Profissional</span><span class="badge badge-teal" style="font-size:10px">Paciente</span></div>
+              </div>
+              <div class="trilha-arrow">→</div>
+            </div>
+            <div class="trilha-card">
+              <div class="trilha-icon">💉</div>
+              <div class="trilha-body">
+                <div class="trilha-theme">Acesso radial</div>
+                <div class="trilha-title">Cuidados pós-procedimento por acesso radial</div>
+                <div class="trilha-desc">Informações sobre compressão do rádio, bandagem compressiva, vigilância neurovascular e critérios de alta após intervenções coronárias.</div>
+                <div class="trilha-meta"><span>8 conteúdos</span><span>·</span><span class="badge badge-blue" style="font-size:10px">Profissional</span></div>
+              </div>
+              <div class="trilha-arrow">→</div>
+            </div>
+            <div class="trilha-card">
+              <div class="trilha-icon">🏥</div>
+              <div class="trilha-body">
+                <div class="trilha-theme">Pós-alta</div>
+                <div class="trilha-title">Orientações de alta e continuidade do cuidado</div>
+                <div class="trilha-desc">Conteúdos em linguagem clara para pacientes, familiares e cuidadores sobre cuidados em casa após procedimentos hemodinâmicos.</div>
+                <div class="trilha-meta"><span>6 conteúdos</span><span>·</span><span class="badge badge-teal" style="font-size:10px">Paciente</span></div>
+              </div>
+              <div class="trilha-arrow">→</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA CONSULTA RÁPIDA -->
+    <section class="ds-section" id="tela-consulta">
+      <h1 class="ds-page-title">Tela — Consulta Rápida</h1>
+      <p class="ds-page-subtitle">Wireframe 05 aplicado. Acesso ágil a informações essenciais com destaque obrigatório para sinais de alerta (RF-016 a RF-020, Fluxo 04).</p>
+      <div style="background:var(--cs-gray-50);border:1px solid var(--color-border);border-radius:var(--radius-xl);overflow:hidden">
+        <div class="header-cs" style="border-radius:0">
+          <div class="header-logo">Compressão<span> Segura</span></div>
+          <nav class="header-nav">
+            <a class="header-nav-link">Início</a><a class="header-nav-link">Trilhas</a><a class="header-nav-link">Conteúdos</a>
+            <a class="header-nav-link active">Consulta</a><a class="header-nav-link">IA</a><a class="header-nav-link">Busca</a>
+          </nav>
+          <div class="header-search"><input class="header-search-input" placeholder="Buscar..."></div>
+        </div>
+        <div style="padding:var(--space-8)">
+          <h2 style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;color:var(--cs-blue-900);margin-bottom:var(--space-6)">Consulta rápida</h2>
+          <input class="input input-search" type="text" placeholder="Buscar na consulta rápida..." style="max-width:440px;margin-bottom:var(--space-5)">
+          <div class="filter-bar mb-6" style="max-width:560px">
+            <button class="filter-btn active">Todos</button>
+            <button class="filter-btn">Cuidados essenciais</button>
+            <button class="filter-btn">Sinais de alerta</button>
+            <button class="filter-btn">Curativo</button>
+            <button class="filter-btn">Sangramento</button>
+            <button class="filter-btn">Pós-alta</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:var(--space-3);max-width:680px">
+            <div class="qr-item open">
+              <div class="qr-item-header" onclick="this.closest('.qr-item').classList.toggle('open')">
+                <span class="qr-item-q">Qual o tempo de compressão após retirada do introdutor femoral?</span>
+                <span class="qr-item-chevron">⌄</span>
+              </div>
+              <div class="qr-item-body">
+                <div class="alert-sinal" style="margin-bottom:var(--space-4)">
+                  <div class="alert-sinal-icon">!</div>
+                  <div class="alert-sinal-body">
+                    <div class="alert-sinal-title">Sinal de alerta</div>
+                    <div class="alert-sinal-text">Sangramento ativo ou hematoma em expansão exigem avaliação imediata. Procure unidade de saúde ou serviço de urgência.</div>
+                  </div>
+                </div>
+                Tempo recomendado de 15 a 20 minutos de compressão manual contínua, com verificação a cada 5 minutos. Em anticoagulados, seguir protocolo do serviço.<br><a class="qr-link">Ver conteúdo completo →</a>
+              </div>
+            </div>
+            <div class="qr-item">
+              <div class="qr-item-header" onclick="this.closest('.qr-item').classList.toggle('open')">
+                <span class="qr-item-q">Quando o paciente pode deambular após procedimento femoral?</span>
+                <span class="qr-item-chevron">⌄</span>
+              </div>
+            </div>
+            <div class="qr-item">
+              <div class="qr-item-header" onclick="this.closest('.qr-item').classList.toggle('open')">
+                <span class="qr-item-q">Como identificar hematoma no sítio de punção?</span>
+                <span class="qr-item-chevron">⌄</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="footer-institucional" style="border-radius:0">As informações disponibilizadas nesta plataforma <strong>não substituem avaliação, diagnóstico ou acompanhamento realizado por profissional de saúde.</strong></div>
+      </div>
+    </section>
+
+    <!-- TELA BUSCA -->
+    <section class="ds-section" id="tela-busca">
+      <h1 class="ds-page-title">Tela — Busca e Resultados</h1>
+      <p class="ds-page-subtitle">Wireframe 06 aplicado. Resultados com título, resumo, categoria, trilha e data de atualização. Estado vazio com sugestão de nova busca (RF-021 a RF-025, Fluxo 05).</p>
+      <div style="background:var(--cs-gray-50);border:1px solid var(--color-border);border-radius:var(--radius-xl);overflow:hidden">
+        <div class="header-cs" style="border-radius:0">
+          <div class="header-logo">Compressão<span> Segura</span></div>
+          <nav class="header-nav">
+            <a class="header-nav-link">Início</a><a class="header-nav-link">Trilhas</a><a class="header-nav-link">Conteúdos</a>
+            <a class="header-nav-link">Consulta</a><a class="header-nav-link">IA</a><a class="header-nav-link active">Busca</a>
+          </nav>
+          <div class="header-search"><input class="header-search-input" placeholder="Buscar..." value="compressão femoral"></div>
+        </div>
+        <div style="padding:var(--space-8)">
+          <div class="search-hero" style="margin-bottom:var(--space-5);max-width:640px">
+            <input type="text" value="compressão femoral">
+            <button class="btn btn-primary">Buscar</button>
+          </div>
+          <div style="display:grid;grid-template-columns:220px 1fr;gap:var(--space-6)">
+            <div>
+              <div style="font-size:var(--text-xs);font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-tertiary);margin-bottom:var(--space-3)">Filtros</div>
+              <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+                <div class="input-wrap"><label class="input-label" style="font-size:var(--text-xs)">Perfil</label><select class="select"><option>Todos</option><option>Profissional</option><option>Paciente</option></select></div>
+                <div class="input-wrap"><label class="input-label" style="font-size:var(--text-xs)">Tema</label><select class="select"><option>Todos</option><option>Acesso femoral</option><option>Acesso radial</option></select></div>
+                <div class="input-wrap"><label class="input-label" style="font-size:var(--text-xs)">Tipo</label><select class="select"><option>Todos</option><option>Científico</option><option>Instrucional</option></select></div>
+                <div class="input-wrap"><label class="input-label" style="font-size:var(--text-xs)">Atualização</label><select class="select"><option>Qualquer data</option><option>Último mês</option><option>Último ano</option></select></div>
+                <button class="btn btn-ghost btn-sm w-full" style="justify-content:center">Limpar filtros</button>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:var(--text-sm);color:var(--color-text-secondary);margin-bottom:var(--space-4)">3 resultados para <strong>"compressão femoral"</strong></div>
+              <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+                <div class="content-card">
+                  <div class="content-card-eyebrow">Compressão femoral · Instrucional</div>
+                  <div class="content-card-title">Técnica de compressão manual no sítio de punção femoral</div>
+                  <div class="content-card-summary">Evidências sobre tempo de compressão, pressão adequada e sinais de hematoma após cateterismo cardíaco.</div>
+                  <div class="content-card-meta"><span class="badge badge-blue" style="font-size:10px">Profissional</span><span style="font-size:var(--text-xs);color:var(--color-text-tertiary)">Atualizado 10/06/2025</span><a class="btn btn-outline btn-sm" style="margin-left:auto">Acessar conteúdo</a></div>
+                </div>
+                <div class="content-card">
+                  <div class="content-card-eyebrow">Acesso vascular · Trilha</div>
+                  <div class="content-card-title">Trilha: Compressão e hemostasia pós-cateterismo femoral</div>
+                  <div class="content-card-summary">Organizador temático com 12 conteúdos sobre hemostasia, cuidados pós-procedimento e orientações de alta por acesso femoral.</div>
+                  <div class="content-card-meta"><span class="badge badge-gray" style="font-size:10px">Trilha · 12 conteúdos</span><a class="btn btn-accent btn-sm" style="margin-left:auto">Acessar trilha</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RASTREABILIDADE -->
+    <section class="ds-section" id="ref-req">
+      <h1 class="ds-page-title">Rastreabilidade com requisitos</h1>
+      <p class="ds-page-subtitle">Cada componente do Design System rastreia diretamente para os requisitos do Documento Mestre V1.0 e os wireframes aprovados na Etapa 03.</p>
+      <table class="semantic-table">
+        <thead><tr><th>Componente DS</th><th>Wireframe</th><th>Requisitos</th><th>Fluxo</th></tr></thead>
+        <tbody>
+          <tr><td>Cabeçalho global</td><td>WF 01–09 (todos)</td><td>RF-003, RB-001</td><td>Todos</td></tr>
+          <tr><td>Busca principal (hero)</td><td>WF 01, WF 06</td><td>RF-003, RF-021, RB-001 a RB-003</td><td>Fluxo 05</td></tr>
+          <tr><td>Segmentação de perfil</td><td>WF 01</td><td>RF-005</td><td>Fluxo 01</td></tr>
+          <tr><td>Acesso rápido (grid)</td><td>WF 01</td><td>RF-001, RF-004</td><td>Fluxo 01</td></tr>
+          <tr><td>Card de trilha</td><td>WF 02, WF 03</td><td>RF-006 a RF-010</td><td>Fluxo 02</td></tr>
+          <tr><td>Card de conteúdo</td><td>WF 04, WF 06</td><td>RF-011 a RF-015</td><td>Fluxo 03, 05</td></tr>
+          <tr><td>Metadados + tempo de leitura</td><td>WF 04</td><td>RF-012</td><td>Fluxo 03</td></tr>
+          <tr><td>Sinal de Alerta</td><td>WF 05, WF 08</td><td>RF-017, RF-034, RA-009, RA-010, RN-006</td><td>Fluxo 04, 07, 12</td></tr>
+          <tr><td>Item de Consulta Rápida</td><td>WF 05</td><td>RF-016 a RF-020</td><td>Fluxo 04</td></tr>
+          <tr><td>Filtro de busca + data</td><td>WF 06</td><td>RF-023, RB-003 a RB-005</td><td>Fluxo 05</td></tr>
+          <tr><td>IA Assistencial</td><td>WF 07</td><td>RF-026 a RF-030, RIA-001 a RIA-010</td><td>Fluxo 06</td></tr>
+          <tr><td>Alerta limite de uso IA</td><td>WF 07</td><td>RIA-005, RIA-006, RIA-007</td><td>Fluxo 06, 12</td></tr>
+          <tr><td>Fontes utilizadas (IA)</td><td>WF 07</td><td>RF-028, RIA-003</td><td>Fluxo 06</td></tr>
+          <tr><td>Orientações + rodapé inst.</td><td>WF 08</td><td>RF-031 a RF-035, RN-006</td><td>Fluxo 07</td></tr>
+          <tr><td>Painel administrativo</td><td>WF 09</td><td>RF-036 a RF-040, RNF-007, RNF-008</td><td>Fluxo 08</td></tr>
+          <tr><td>Status de conteúdo</td><td>WF 09</td><td>RF-038</td><td>Fluxo 08</td></tr>
+          <tr><td>Badges de perfil/categoria</td><td>Todos</td><td>RF-012, RF-013, RF-023</td><td>Todos</td></tr>
+          <tr><td>Empty state (sem resultados)</td><td>WF 06</td><td>RF-025, RB-006</td><td>Fluxo 12</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- REGRAS DE USO -->
+    <section class="ds-section" id="ref-regras">
+      <h1 class="ds-page-title">Regras de uso do Design System</h1>
+      <p class="ds-page-subtitle">Restrições conceituais obrigatórias aprovadas pelo colegiado e incorporadas ao Design System como restrições de implementação.</p>
+
+      <h2 class="ds-section-title">Linguagem — o que nunca usar</h2>
+      <div class="comp-preview muted">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6)">
+          <div>
+            <div style="font-size:var(--text-xs);font-weight:600;color:var(--cs-red-600);text-transform:uppercase;letter-spacing:.08em;margin-bottom:var(--space-3)">✗ Proibido (RN-002, RN-003)</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:var(--space-2)">
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-red-50);border-radius:var(--radius-sm)">Curso</li>
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-red-50);border-radius:var(--radius-sm)">Módulo educacional</li>
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-red-50);border-radius:var(--radius-sm)">Aula</li>
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-red-50);border-radius:var(--radius-sm)">Percurso formativo</li>
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-red-50);border-radius:var(--radius-sm)">Ambiente virtual de aprendizagem</li>
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-red-50);border-radius:var(--radius-sm)">Progresso de conclusão / % completo</li>
+            </ul>
+          </div>
+          <div>
+            <div style="font-size:var(--text-xs);font-weight:600;color:var(--cs-teal-700);text-transform:uppercase;letter-spacing:.08em;margin-bottom:var(--space-3)">✓ Usar sempre (RN-003)</div>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:var(--space-2)">
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-teal-50);border-radius:var(--radius-sm)">Trilha instrucional</li>
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-teal-50);border-radius:var(--radius-sm)">Organizador temático</li>
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-teal-50);border-radius:var(--radius-sm)">Conteúdos associados</li>
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-teal-50);border-radius:var(--radius-sm)">Recuperação de informação</li>
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-teal-50);border-radius:var(--radius-sm)">Suporte instrucional</li>
+              <li style="font-size:var(--text-sm);color:var(--color-text-secondary);padding:6px 10px;background:var(--cs-teal-50);border-radius:var(--radius-sm)">Apoio à tomada de decisão</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="ds-section-title">Sinal de Alerta — regras de implementação</h2>
+      <div class="comp-preview muted">
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:var(--space-3)">
+          <li style="font-size:var(--text-sm);display:flex;gap:var(--space-3)"><span style="color:var(--cs-teal-600);font-weight:600">→</span>Sempre exibir o ícone "!" — nunca depender apenas da cor âmbar para comunicar risco <code>RA-009</code></li>
+          <li style="font-size:var(--text-sm);display:flex;gap:var(--space-3)"><span style="color:var(--cs-teal-600);font-weight:600">→</span>A borda esquerda (5px, amber-600) é obrigatória — nunca remover ou substituir por outra cor</li>
+          <li style="font-size:var(--text-sm);display:flex;gap:var(--space-3)"><span style="color:var(--cs-teal-600);font-weight:600">→</span>O bloco deve sempre orientar a busca de atendimento profissional — nunca apenas informar <code>RN-006</code></li>
+          <li style="font-size:var(--text-sm);display:flex;gap:var(--space-3)"><span style="color:var(--cs-teal-600);font-weight:600">→</span>Aparece em: Consulta Rápida, Orientações ao Paciente e respostas da IA que envolvam risco <code>RIA-006</code></li>
+        </ul>
+      </div>
+
+      <h2 class="ds-section-title">Responsividade (RNF-001 a RNF-003)</h2>
+      <div class="comp-preview muted">
+        <table class="semantic-table">
+          <thead><tr><th>Breakpoint</th><th>Largura</th><th>Status</th><th>Observação</th></tr></thead>
+          <tbody>
+            <tr><td>Desktop</td><td>≥ 1024px</td><td><span class="badge status-publicado"><span class="badge-dot"></span>Escopo principal</span></td><td>Experiência plena — Etapa 05</td></tr>
+            <tr><td>Tablet</td><td>768px – 1023px</td><td><span class="badge status-aprovado"><span class="badge-dot"></span>Conformidade</span></td><td>Grid 2 colunas, menu adaptado</td></tr>
+            <tr><td>Smartphone</td><td>< 768px</td><td><span class="badge status-revisao"><span class="badge-dot"></span>Diferido</span></td><td>Refinamento mobile diferido pelo colegiado para etapas posteriores</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.ds-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.ds-nav-link').forEach(l => l.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) { target.classList.add('active'); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  event.currentTarget.classList.add('active');
+  document.querySelector('.ds-main').scrollTop = 0;
+}
+</script>
+</body>
+</html>
